@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serein Cleaning | Professional Home Cleaning</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1f2a2e;--muted:#4f5b60;--blue:#e7f0f2;--teal:#2f7f86;--teal-d:#1f5f65;--line:#d7e1e4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:Poppins,Helvetica,Arial,sans-serif;font-weight:300;color:var(--ink);font-size:14.5px;line-height:1.7;background:#fff}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.25}
+  .wrap{padding:0 22px;max-width:1150px;margin:0 auto}
+  .tag{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+  .tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+  .center{text-align:center}.center .tag{justify-content:center}
+  .arrow{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
+  .arrow i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;transform:rotate(-45deg)}
+  .btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 26px;border-radius:30px;font-weight:500;border:0;font-family:inherit;font-size:14px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:#fff;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 1px 0 var(--line)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .shell{width:46px;height:46px}
+  .logo b{font-family:"Playfair Display",serif;font-weight:600;font-size:17px;line-height:1.05;display:block}
+  .logo small{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--teal)}
+  .burger{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:#fff;display:grid;place-items:center}
+  .menu{display:none;position:fixed;top:68px;left:0;right:0;background:#fff;z-index:39;padding:6px 22px 18px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .menu.open{display:block}
+  .menu a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:400}
+
+  /* hero */
+  .hero{position:relative;min-height:520px;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#fff;padding:60px 22px;overflow:hidden;
+    background:linear-gradient(rgba(20,30,34,.45),rgba(20,30,34,.55)),linear-gradient(135deg,#c9d6d4,#8fa9a8 45%,#5f7d7f)}
+  .hero svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero>*:not(.bg){position:relative;z-index:1}
+  .hero h1{font-size:30px;margin-bottom:22px}
+  .hero p{max-width:520px;margin:0 auto 26px;color:#eef3f3}
+  .hero .arrow i{background:#fff;color:var(--ink)}
+
+  /* photo stand-ins */
+  .ph{border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center}
+  .ph svg{width:46%;height:auto;opacity:.9}
+  .p1{background:linear-gradient(140deg,#f7e3c6,#e9c48f)}
+  .p2{background:linear-gradient(140deg,#dfeef1,#a9cbd2)}
+  .p3{background:linear-gradient(140deg,#e7f3e4,#b5d6ad)}
+  .p4{background:linear-gradient(140deg,#efe7f4,#cbb8db)}
+  .p5{background:linear-gradient(140deg,#f2f2ee,#d6d2c5)}
+  .p6{background:linear-gradient(140deg,#e3eef7,#9fbfdc)}
+
+  /* about */
+  .about{padding:56px 0}
+  .about .ph{height:300px;margin-bottom:34px}
+  .about h2{font-size:24px;margin-bottom:12px}
+  .about>.wrap>p{color:var(--muted);text-align:justify;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .feat{padding:24px 0 6px}
+  .feat svg{width:30px;height:30px;margin-bottom:12px}
+  .feat h3{font-size:19px;margin-bottom:8px}
+  .feat p{color:var(--muted)}
+
+  /* services */
+  .services{background:var(--blue);padding:56px 0}
+  .services h2{font-size:24px;margin-bottom:10px}
+  .services .lead{color:var(--muted);margin-bottom:30px}
+  .svc-grid{display:grid;gap:22px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .svc .ph{height:190px;border-radius:0}
+  .svc div.t{padding:18px 20px 22px;text-align:center}
+  .svc h3{font-family:Poppins;font-weight:500;font-size:16px;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:14px;margin-bottom:12px}
+
+  /* quote */
+  .quote{position:relative;padding:56px 0;color:#fff;background:linear-gradient(rgba(25,45,50,.82),rgba(25,45,50,.82)),linear-gradient(160deg,#9dbcc0,#4f7378)}
+  .quote h2{font-size:24px;margin-bottom:10px}
+  .quote .lead{color:#dfe9ea;margin-bottom:24px}
+  .quote form{background:#fff;color:var(--ink);border-radius:14px;padding:22px}
+  .quote label{display:block;font-weight:400;font-size:13.5px;margin:12px 0 6px}
+  .quote label:first-child{margin-top:0}
+  .quote input,.quote select,.quote textarea{width:100%;border:1px solid #c9d3d6;border-radius:6px;padding:11px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  .quote .btn{width:100%;margin-top:18px}
+
+  /* why */
+  .why{padding:56px 0}
+  .why .ph{height:320px;margin-bottom:28px}
+  .why h2{font-size:24px;margin-bottom:12px}
+  .why .lead{color:var(--muted);margin-bottom:22px}
+  .chk{display:flex;gap:16px;margin-bottom:22px;text-align:left}
+  .chk svg{flex:none;width:38px;height:38px}
+  .chk h3{font-family:Poppins;font-weight:500;font-size:15.5px;margin-bottom:4px}
+  .chk p{color:var(--muted)}
+
+  /* steps */
+  .steps{background:var(--blue);padding:56px 0}
+  .steps h2{font-size:24px;margin-bottom:10px}
+  .steps .lead{color:var(--muted);margin-bottom:28px}
+  .step{background:#fff;border-radius:14px;padding:22px;margin-bottom:16px;display:flex;gap:16px;align-items:flex-start;text-align:left}
+  .step b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:500}
+  .step h3{font-family:Poppins;font-weight:500;font-size:15.5px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* reviews */
+  .reviews{padding:56px 0}
+  .reviews h2{font-size:24px;margin-bottom:10px}
+  .reviews .lead{color:var(--muted);margin-bottom:22px}
+  .score{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;font-weight:500}
+  .score span{color:#f4b400;letter-spacing:2px}
+  .rv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;margin:0 -22px;scrollbar-width:none}
+  .rv::-webkit-scrollbar{display:none}
+  .rc{flex:0 0 84%;scroll-snap-align:center;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left}
+  .rc .who{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:500}
+  .rc .av{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+  .rc span{color:#f4b400;letter-spacing:2px;font-size:13px}
+  .rc p{color:var(--muted);font-size:14px;margin-top:6px}
+  .note{font-size:11.5px;color:#8a9599;margin-top:12px}
+
+  /* faq */
+  .faq{background:var(--blue);padding:56px 0}
+  .faq h2{font-size:24px;margin-bottom:10px}
+  .faq .lead{color:var(--muted);margin-bottom:24px}
+  details{background:#fff;border-radius:12px;margin-bottom:12px;padding:0 18px}
+  summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:20px;line-height:1;color:var(--teal)}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);padding-bottom:16px}
+
+  /* footer */
+  footer{background:#16252a;color:#d6e0e2;padding:48px 0 24px}
+  footer .logo b{color:#fff}
+  footer .about-f{margin:16px 0 30px;font-size:14px}
+  footer h4{font-family:"Playfair Display",serif;font-weight:500;color:#fff;font-size:19px;margin-bottom:10px}
+  footer .col{margin-bottom:28px}
+  footer .col a{display:block;padding:3px 0;font-size:14px}
+  footer .copy{border-top:1px solid #2b3d42;padding-top:18px;font-size:12.5px;text-align:center}
+
+  @media(min-width:860px){
+    .hero{min-height:620px}.hero h1{font-size:50px}
+    .about .wrap,.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+    .about .ph,.why .ph{height:100%;min-height:460px;margin:0}
+    .feats{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+    .svc-grid{grid-template-columns:repeat(3,1fr)}
+    .quote .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .rc{flex-basis:32%}
+    .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="shell" viewBox="0 0 64 64"><path d="M32 6C18 6 7 18 7 32c0 9 5 17 12 21l3 5h20l3-5c7-4 12-12 12-21C57 18 46 6 32 6z" fill="#f4d9c6"/><path d="M32 10v44M32 10L16 50M32 10l16 40M32 10L10 38M32 10l22 28" stroke="#d79a7c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22 58h20l-3 4H25z" fill="#d79a7c"/></symbol>
+    <symbol id="spray" viewBox="0 0 64 64"><path d="M22 20h16l4 10v26a4 4 0 01-4 4H22a4 4 0 01-4-4V30z" fill="#fff" stroke="#1f2a2e" stroke-width="2"/><rect x="24" y="10" width="12" height="10" rx="2" fill="#2f7f86"/><path d="M36 13h10l-2 5h-8" fill="#2f7f86"/><path d="M50 10l6-3M50 15h7M50 20l6 3" stroke="#2f7f86" stroke-width="2" stroke-linecap="round"/><rect x="22" y="36" width="16" height="12" rx="2" fill="#bfe0e3"/></symbol>
+    <symbol id="bucket" viewBox="0 0 64 64"><path d="M12 26h40l-5 30H17z" fill="#2f7f86"/><path d="M12 26c0-10 40-10 40 0" fill="none" stroke="#1f2a2e" stroke-width="2"/><ellipse cx="32" cy="26" rx="20" ry="4" fill="#bfe0e3"/><circle cx="24" cy="18" r="4" fill="#fff" stroke="#bfe0e3"/><circle cx="34" cy="14" r="3" fill="#fff" stroke="#bfe0e3"/><circle cx="41" cy="19" r="2.5" fill="#fff" stroke="#bfe0e3"/></symbol>
+    <symbol id="mop" viewBox="0 0 64 64"><path d="M44 4L28 44" stroke="#8a6a50" stroke-width="4" stroke-linecap="round"/><path d="M14 44h28l4 12H10z" fill="#f4c542"/><path d="M14 50v6M20 50v6M26 50v6M32 50v6M38 50v6" stroke="#d9a520" stroke-width="2"/></symbol>
+    <symbol id="house" viewBox="0 0 64 64"><path d="M8 30L32 10l24 20v26H8z" fill="#fff" stroke="#1f2a2e" stroke-width="2"/><rect x="26" y="38" width="12" height="18" fill="#2f7f86"/><rect x="14" y="34" width="8" height="8" fill="#bfe0e3"/><rect x="42" y="34" width="8" height="8" fill="#bfe0e3"/><path d="M48 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f4c542"/></symbol>
+    <symbol id="box" viewBox="0 0 64 64"><path d="M8 22l24-10 24 10v26L32 58 8 48z" fill="#e2c08f" stroke="#1f2a2e" stroke-width="2"/><path d="M8 22l24 10 24-10M32 32v26" stroke="#1f2a2e" stroke-width="2" fill="none"/></symbol>
+    <symbol id="office" viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="50" rx="2" fill="#fff" stroke="#1f2a2e" stroke-width="2"/><g fill="#bfe0e3"><rect x="20" y="14" width="8" height="8"/><rect x="36" y="14" width="8" height="8"/><rect x="20" y="28" width="8" height="8"/><rect x="36" y="28" width="8" height="8"/></g><rect x="27" y="44" width="10" height="14" fill="#2f7f86"/></symbol>
+    <symbol id="palm" viewBox="0 0 64 64"><path d="M34 58c2-16 0-28-4-36" stroke="#8a6a50" stroke-width="4" fill="none"/><path d="M30 22c-8-8-18-6-22 0 8-2 14 0 22 0zM30 22c4-10 14-14 22-10-8 2-14 6-22 10zM30 22c-2-10-10-16-16-14 6 4 10 8 16 14zM30 22c10-2 18 4 20 10-8-4-12-6-20-10z" fill="#3f9b6b"/><path d="M4 58h56" stroke="#e2c08f" stroke-width="4"/></symbol>
+    <symbol id="check" viewBox="0 0 40 40"><rect x="3" y="5" width="30" height="30" fill="none" stroke="#1f2a2e" stroke-width="2.5"/><path d="M10 20l7 7L37 4" fill="none" stroke="#1f2a2e" stroke-width="3"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <a href="#top" class="logo"><svg class="shell"><use href="#shell"/></svg><span><b>Serein</b><small>Cleaning</small></span></a>
+  <button class="burger" id="burger" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" fill="#1f2a2e"><rect width="18" height="2"/><rect y="6" width="18" height="2"/><rect y="12" width="18" height="2"/></svg></button>
+</header>
+<nav class="menu" id="menu">
+  <a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#faq">FAQ’s</a><a href="#quote">Contact Us</a>
+</nav>
+
+<section class="hero" id="top">
+  <svg class="bg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g opacity=".18" fill="#fff">
+      <circle cx="60" cy="90" r="26"/><circle cx="330" cy="70" r="40"/><circle cx="300" cy="420" r="30"/><circle cx="80" cy="440" r="18"/><circle cx="360" cy="250" r="14"/><circle cx="30" cy="260" r="10"/>
+    </g>
+    <g opacity=".3" fill="none" stroke="#fff" stroke-width="2"><circle cx="110" cy="150" r="12"/><circle cx="290" cy="160" r="8"/><circle cx="200" cy="470" r="10"/></g>
+    <use href="#spray" x="-10" y="330" width="150" height="150" opacity=".35"/>
+    <use href="#bucket" x="270" y="330" width="150" height="150" opacity=".35"/>
+  </svg>
+  <h1>Professional Home Cleaning Services</h1>
+  <p>Enjoy a cleaner, fresher, and more welcoming space with dependable home and workplace cleaning tailored to your needs.</p>
+  <div><a href="#quote" class="arrow" style="color:#fff">Get a Quote <i>→</i></a></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="ph p1"><svg><use href="#spray"/></svg></div>
+    <div>
+      <div class="tag">About Us</div>
+      <h2>Trusted Home Cleaning Services</h2>
+      <p>Serein Cleaning provides professional home cleaning focused on quality, safety, consistency, and dependable results for every space.</p>
+      <div class="feats">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a2e" stroke-width="1.6"><path d="M4 4h10v5H4zM9 9v4M7 13h4v8H7z"/></svg><h3>Experienced Staff</h3><p>Skilled, experienced cleaners ready to deliver reliable service with attention to detail.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a2e" stroke-width="1.6"><path d="M5 9h14l-1.5 11h-11zM9 9V6a3 3 0 016 0v3"/></svg><h3>Supplies Provided</h3><p>We bring all the products and equipment needed for a fresh, spotless home.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a2e" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Tailored Services</h3><p>Whole home, office, or just a helping hand with a few areas — we’ve got you covered.</p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a2e" stroke-width="1.6"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8"/></svg><h3>Natural Products</h3><p>Natural cleaning solutions available on request for homes with allergies or sensitivities.</p></div>
+      </div>
+      <a href="#services" class="arrow" style="margin-top:14px">More About Us <i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="services center" id="services">
+  <div class="wrap">
+    <div class="tag">Our Services</div>
+    <h2>Expert Cleaning Services</h2>
+    <p class="lead">Dependable residential and commercial cleaning designed to keep homes, rentals, and workspaces fresh, comfortable, and professionally maintained.</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="ph p2"><svg><use href="#mop"/></svg></div><div class="t"><h3>Deep Cleaning</h3><p>Detailed deep cleaning that targets built-up dirt, overlooked areas, and spaces needing extra attention.</p><a href="#quote" class="arrow">Read More <i>→</i></a></div></div>
+      <div class="svc"><div class="ph p5"><svg><use href="#box"/></svg></div><div class="t"><h3>Move In/Move Out Cleaning</h3><p>Thorough cleaning that gets your old or new home ready for a fresh start.</p><a href="#quote" class="arrow">Read More <i>→</i></a></div></div>
+      <div class="svc"><div class="ph p3"><svg><use href="#house"/></svg></div><div class="t"><h3>House Cleaning</h3><p>Routine cleaning that keeps every room fresh, tidy, and welcoming week after week.</p><a href="#quote" class="arrow">Read More <i>→</i></a></div></div>
+      <div class="svc"><div class="ph p6"><svg><use href="#office"/></svg></div><div class="t"><h3>Office Cleaning</h3><p>Clean, healthy workspaces that make a great impression on staff and visitors.</p><a href="#quote" class="arrow">Read More <i>→</i></a></div></div>
+      <div class="svc"><div class="ph p4"><svg><use href="#palm"/></svg></div><div class="t"><h3>Vacation Rental Cleaning</h3><p>Fast, reliable turnovers so every guest arrives to a spotless stay.</p><a href="#quote" class="arrow">Read More <i>→</i></a></div></div>
+      <div class="svc"><div class="ph p1"><svg><use href="#bucket"/></svg></div><div class="t"><h3>Post-Construction Cleaning</h3><p>Dust, debris, and drywall residue cleared so your space is ready to enjoy.</p><a href="#quote" class="arrow">Read More <i>→</i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div>
+      <h2>Get A Free Cleaning Quote</h2>
+      <p class="lead">Request a personalized cleaning quote for your home or property and enjoy reliable, professional service tailored to your needs.</p>
+    </div>
+    <form onsubmit="event.preventDefault()">
+      <label>Name</label><input placeholder="Name">
+      <label>Email</label><input placeholder="Email">
+      <label>Phone</label><input placeholder="Phone">
+      <label>Choose Service</label>
+      <select><option>Select</option><option>House Cleaning</option><option>Deep Cleaning</option><option>Move In/Move Out</option><option>Office Cleaning</option><option>Vacation Rental</option></select>
+      <label>Date Service Needed By</label><input type="date">
+      <label>Message</label><textarea rows="3" placeholder="Tell us about your space"></textarea>
+      <button class="btn">Submit Request</button>
+    </form>
+  </div>
+</section>
+
+<section class="why center">
+  <div class="wrap">
+    <div class="ph p2"><svg><use href="#house"/></svg></div>
+    <div>
+      <div class="tag">Why Choose Us</div>
+      <h2>Trusted Cleaning Professionals</h2>
+      <p class="lead">Choose Serein Cleaning for dependable service focused on quality, consistency, and careful attention to every space.</p>
+      <div class="chk"><svg><use href="#check"/></svg><div><h3>Reliable &amp; Consistent Service</h3><p>Professional cleaners who arrive prepared and deliver dependable results every visit.</p></div></div>
+      <div class="chk"><svg><use href="#check"/></svg><div><h3>Detail-Focused Cleaning</h3><p>We focus on high-use areas and surfaces that make your home feel fresh and well kept.</p></div></div>
+      <div class="chk"><svg><use href="#check"/></svg><div><h3>Flexible Cleaning Solutions</h3><p>From routine cleaning to deep cleans and moves, we fit your property and schedule.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps center">
+  <div class="wrap">
+    <div class="tag">How It Works</div>
+    <h2>Booking Is Simple</h2>
+    <p class="lead">Choose your service, pick a convenient time, and let our professional cleaners handle the rest.</p>
+    <div class="step-grid">
+      <div class="step"><b>1</b><div><h3>Choose Your Service</h3><p>Pick the cleaning that fits your home or business.</p></div></div>
+      <div class="step"><b>2</b><div><h3>Select a Time</h3><p>Book a day and time that works with your schedule.</p></div></div>
+      <div class="step"><b>3</b><div><h3>Relax &amp; Enjoy</h3><p>We arrive ready and leave your space spotless.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews center">
+  <div class="wrap">
+    <div class="tag">Testimonials</div>
+    <h2>What Our Clients Say</h2>
+    <p class="lead">See why homeowners and property clients choose Serein Cleaning for reliable, professional care.</p>
+    <div class="score">Serein Cleaning <span>★★★★★</span></div>
+    <div class="rv">
+      <div class="rc"><div class="who"><div class="av">S</div>Sample Client</div><span>★★★★★</span><p>“Easy to schedule, always on time, and my house has never looked better. The team pays attention to every little detail.”</p></div>
+      <div class="rc"><div class="who"><div class="av">R</div>Sample Client</div><span>★★★★★</span><p>“They did a move-out clean for us and we got our full deposit back. Friendly, fast, and thorough.”</p></div>
+      <div class="rc"><div class="who"><div class="av">K</div>Sample Client</div><span>★★★★★</span><p>“Love that they use natural products. The house feels fresh without that harsh chemical smell.”</p></div>
+    </div>
+    <div class="note">Sample reviews for demo purposes</div>
+  </div>
+</section>
+
+<section class="faq center" id="faq">
+  <div class="wrap">
+    <div class="tag">FAQ’s</div>
+    <h2>Frequently Asked Questions</h2>
+    <p class="lead">Quick answers about house cleaning, deep cleaning, move-in/move-out, and vacation rental services.</p>
+    <div style="text-align:left;max-width:760px;margin:0 auto">
+      <details open><summary>What is included in house cleaning services?</summary><p>Kitchens, bathrooms, bedrooms, common areas, floors, countertops, shelves, exterior of appliances and cabinets, window sills, blinds, baseboards, doors, light switches, and trash bins — customized to your home.</p></details>
+      <details><summary>Do you provide recurring house cleaning?</summary><p>Yes — weekly, bi-weekly, and monthly cleanings are available.</p></details>
+      <details><summary>Can I customize my cleaning service?</summary><p>Absolutely. Tell us which rooms and tasks matter most and we’ll build the clean around them.</p></details>
+      <details><summary>Do you bring your own supplies?</summary><p>Yes, we bring all products and equipment, with natural options available on request.</p></details>
+      <details><summary>How can I get an estimate?</summary><p>Fill out the quote form above and we’ll get back to you with a personalized estimate.</p></details>
+    </div>
+    <a href="#faq" class="arrow" style="margin-top:14px">See All FAQs <i>→</i></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="logo"><svg class="shell"><use href="#shell"/></svg><span><b>Serein</b><small>Cleaning</small></span></a>
+        <p class="about-f">Serein Cleaning delivers reliable cleaning services that keep homes and properties fresh, spotless, and welcoming, with professional care you can trust.</p>
+      </div>
+      <div class="col"><h4>Quick Links</h4><a href="#top">Home</a><a href="#about">About Us</a><a href="#faq">FAQ’s</a><a href="#quote">Contact Us</a></div>
+      <div class="col"><h4>Our Services</h4><a href="#services">House Cleaning</a><a href="#services">Deep Cleaning</a><a href="#services">Move In/Move Out</a><a href="#services">Office Cleaning</a><a href="#services">Vacation Rental Cleaning</a></div>
+    </div>
+    <div class="copy">Copyright © 2026 Serein Cleaning. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const m=document.getElementById('menu');
+  document.getElementById('burger').onclick=()=>m.classList.toggle('open');
+  m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('open'));
+</script>
+</body>
+</html>
